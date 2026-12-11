@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Anganwadi Voice Survey</title>
+<meta name="claude:search" content="A short story-style MVP page for a voice-first, offline census data entry app for Anganwadi and health workers in India. It shows the problem (handwritten diary, retyping at night) and an interactive phone prototype where speech fills name, age, Aadhaar, phone and job fields. Ends with suggestions.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fbf7f0;--card:#fff;--ink:#23201c;--mute:#6f675d;--acc:#0f7b6c;--accbg:#dff3ee;--warn:#c2410c;--line:#e6dfd3;--bub:#f1ebe0;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17150f;--card:#221f18;--ink:#f1ece2;--mute:#a79f90;--acc:#4fd1b9;--accbg:#143a33;--warn:#fb923c;--line:#3a352b;--bub:#2d2920}}
+:root[data-theme="dark"]{--bg:#17150f;--card:#221f18;--ink:#f1ece2;--mute:#a79f90;--acc:#4fd1b9;--accbg:#143a33;--warn:#fb923c;--line:#3a352b;--bub:#2d2920}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:720px;margin:0 auto;padding:24px 18px 60px}
+h1{font-size:28px;line-height:1.2;margin:8px 0 6px}h2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--acc);margin:44px 0 12px}
+.sub{color:var(--mute);margin:0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px}
+.chat{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.b{max-width:85%;padding:10px 14px;border-radius:16px;background:var(--bub)}
+.b small{display:block;color:var(--mute);font-size:12px;margin-bottom:2px}
+.me{align-self:flex-end;background:var(--accbg)}
+.pain{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.pain div{border-left:3px solid var(--warn);padding:2px 10px;font-size:14px}
+.pain b{display:block;color:var(--warn)}
+.phone{width:min(330px,100%);margin:16px auto 0;border:8px solid #2b2823;border-radius:34px;background:var(--card);overflow:hidden}
+.top{background:var(--acc);color:#fff;padding:10px 14px;font-size:13px;display:flex;justify-content:space-between}
+.top span:last-child{background:rgba(255,255,255,.2);border-radius:10px;padding:0 8px}
+.pb{padding:14px}
+.say{min-height:74px;background:var(--bub);border-radius:12px;padding:10px;font-size:14px;color:var(--mute)}
+.say.on{color:var(--ink)}
+.f{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-top:8px;font-size:14px;transition:.3s}
+.f label{color:var(--mute);font-size:12px}.f.ok{background:var(--accbg);border-color:var(--acc)}
+.f .v{font-weight:600;text-align:right}
+button{font:inherit;border:0;border-radius:12px;padding:12px;cursor:pointer;width:100%;margin-top:10px;font-weight:600}
+.mic{background:var(--acc);color:#fff}.sub2{background:var(--ink);color:var(--bg)}button:disabled{opacity:.4;cursor:default}
+.saved{font-size:13px;color:var(--mute);margin-top:10px;min-height:20px}
+ol{padding-left:20px}li{margin:6px 0}
+@media(max-width:480px){.pain{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main>
+<p class="sub">Anganwadi Voice Survey · MVP</p>
+<h1>Speak it once. It fills itself.</h1>
+<p class="sub">An offline phone app for Anganwadi &amp; health workers.</p>
+
+<h2>1 · The problem I found</h2>
+<div class="card">
+<svg viewBox="0 0 300 150" width="100%" role="img" aria-label="A worker writing in a diary while a visitor talks">
+<rect width="300" height="150" rx="12" fill="#f1ebe0"/>
+<circle cx="90" cy="48" r="20" fill="#8d5a3b"/><path d="M68 40c4-22 40-22 44 0-10-8-34-8-44 0z" fill="#23201c"/>
+<path d="M62 135c0-40 12-62 28-62s28 22 28 62z" fill="#0f7b6c"/>
+<rect x="104" y="92" width="64" height="40" rx="4" fill="#fff" stroke="#999" transform="rotate(-8 136 112)"/>
+<path d="M114 104h40M114 112h34M114 120h38" stroke="#555" stroke-width="2" transform="rotate(-8 136 112)"/>
+<circle cx="230" cy="52" r="18" fill="#b9825c"/><path d="M206 135c0-34 10-52 24-52s24 18 24 52z" fill="#c2410c"/>
+<rect x="150" y="14" width="110" height="20" rx="10" fill="#fff"/><text x="205" y="28" font-size="9" text-anchor="middle" fill="#333">Aadhaar? Phone? Job?</text>
+</svg>
+<div class="chat">
+<div class="b"><small>Chechi (worker)</small>How many members? Their Aadhaar and phone numbers, please.</div>
+<div class="b me"><small>Me</small>Chechi, you write everything in the diary. Do you also have to enter it into the computer?</div>
+<div class="b"><small>Chechi</small>Yes, molae. Very difficult. At night I type it all again by hand.</div>
+</div>
+<div class="pain">
+<div><b>Double work</b>Write by hand, then retype.</div>
+<div><b>Errors</b>12-digit Aadhaar typed twice.</div>
+<div><b>No tools</b>AI is booming; she has no access.</div>
+<div><b>Many members</b>Every family = many entries.</div>
+</div>
+</div>
+
+<h2>2 · The prototype — try it</h2>
+<p class="sub">Tap the mic. A demo family speaks; watch the fields fill. (Simulated here; the real app does it on-device.)</p>
+<div class="phone">
+<div class="top"><span>Family 24 · Member <b id="mn">1</b></span><span>✈ Offline</span></div>
+<div class="pb">
+<div class="say" id="say">Tap mic and read the details aloud…</div>
+<button class="mic" id="mic">🎤 Speak</button>
+<div class="f" data-k="name"><label>Name</label><span class="v">—</span></div>
+<div class="f" data-k="age"><label>Age</label><span class="v">—</span></div>
+<div class="f" data-k="aadhaar"><label>Aadhaar</label><span class="v">—</span></div>
+<div class="f" data-k="phone"><label>Phone</label><span class="v">—</span></div>
+<div class="f" data-k="job"><label>Occupation</label><span class="v">—</span></div>
+<button class="sub2" id="sub" disabled>Review ✓ Save member</button>
+<div class="saved" id="saved"></div>
+</div>
+</div>
+
+<h2>3 · How it works</h2>
+<ol>
+<li>She reads aloud in Malayalam, Hindi or English: “Name Suresh Kumar, age 42, Aadhaar 2894 5678 9012…”</li>
+<li>Speech-to-text runs on the phone (small offline model), so no internet is needed in the field.</li>
+<li>A parser sorts words into fields: 12 digits = Aadhaar, 10 digits = phone, “age” → number, “work” → occupation.</li>
+<li><b>Validation:</b> the app checks the Aadhaar is exactly 12 digits and passes the Verhoeff checksum, and the phone is 10 digits. It reads the number back in groups of four so she can confirm by ear. Wrong or missing fields turn red, and she re-says only that field.</li>
+<li>She reviews, fixes with one tap, saves. Next member, same family.</li>
+<li>When network returns, records sync to the government portal or a CSV export.</li>
+</ol>
+
+<h2>4 · My future work</h2>
+<p class="sub">The next steps I will take, in this order.</p>
+<ol>
+<li><b>Talk to her first.</b> Get the exact form fields from her register or portal; the app must mirror them.</li>
+<li><b>Offline Malayalam is the hard part.</b> Test Whisper-small / Vosk on real village speech and accents before building more.</li>
+<li><b>Validate Aadhaar</b> (12 digits, Verhoeff checksum) and read it back in groups so she catches mistakes.</li>
+<li><b>Privacy first.</b> Aadhaar is sensitive: encrypt on device, no cloud keys, get official permission before pilot.</li>
+<li><b>Pilot with 5 workers</b> for one week, measure minutes saved per family.</li>
+</ol>
+<h2>5 · Roadmap</h2>
+<ol>
+<li><b>Week 1:</b> meet Chechi and 2–3 more workers; collect the real register and portal fields.</li>
+<li><b>Weeks 2–3:</b> test offline Malayalam speech on real voices; pick the model.</li>
+<li><b>Weeks 4–5:</b> build the field parser and Aadhaar validation.</li>
+<li><b>Week 6:</b> working offline app on a low-end Android phone.</li>
+<li><b>Weeks 7–8:</b> pilot with 5 workers; measure time saved; fix problems.</li>
+<li><b>Later:</b> portal sync or CSV export, a voice-edit command ("change phone"), and full Malayalam-first screens.</li>
+</ol>
+<p class="sub">First decision: build the offline speech test first, or the portal export?</p>
+</main>
+<script>
+const D=[
+{t:"Name Suresh Kumar. Age 42. Aadhaar 2894 5678 9012. Phone 98470 12345. Work farmer.",},
+{t:"Name Lakshmi. Age 38. Aadhaar 3456 7890 1234. Phone 94960 55678. Work tailor.",}];
+let i=0,busy=false,saved=0;
+const $=s=>document.querySelector(s),F=k=>$('.f[data-k="'+k+'"]');
+function parse(t){
+ const r={};let m;
+ if(m=t.match(/Name ([A-Za-z ]+?)\./))r.name=m[1];
+ if(m=t.match(/Age (\d+)/))r.age=m[1];
+ if(m=t.match(/Aadhaar ([\d ]{12,14})/))r.aadhaar=m[1].trim()+" ✓";
+ if(m=t.match(/Phone ([\d ]{10,12})/))r.phone=m[1].trim();
+ if(m=t.match(/Work ([A-Za-z ]+?)\./))r.job=m[1];
+ return r}
+function reset(){document.querySelectorAll('.f').forEach(e=>{e.classList.remove('ok');e.querySelector('.v').textContent='—'});
+ $('#say').textContent='Tap mic and read the details aloud…';$('#say').classList.remove('on');$('#sub').disabled=true}
+$('#mic').onclick=()=>{
+ if(busy||i>=D.length)return;busy=true;reset();
+ const t=D[i].t,s=$('#say');s.classList.add('on');s.textContent='';
+ let n=0;const iv=setInterval(()=>{
+  n+=2;s.textContent=t.slice(0,n);
+  const p=parse(s.textContent+'.');
+  for(const k in p){const e=F(k);if(!e.classList.contains('ok')&&(k==='name'||k==='job'?/\.$/.test(s.textContent.slice(0,n)):true)){}}
+  const cur=parse(t.slice(0,n)+'.');
+  Object.keys(cur).forEach(k=>{const e=F(k);const full=t.slice(0,n);
+   const done={name:/Age/,age:/Aadhaar/,aadhaar:/Phone/,phone:/Work/,job:/Work [A-Za-z ]+\./}[k].test(full);
+   if(done&&!e.classList.contains('ok')){e.classList.add('ok');e.querySelector('.v').textContent=cur[k]}});
+  if(n>=t.length){clearInterval(iv);busy=false;$('#sub').disabled=false}
+ },45)};
+$('#sub').onclick=()=>{
+ saved++;i++;$('#saved').textContent='Saved '+saved+' member(s) offline · will sync when online';
+ if(i<D.length){$('#mn').textContent=i+1;reset()}else{$('#sub').disabled=true;$('#mic').disabled=true;$('#say').textContent='Family complete. 🎉 Ready to sync.'}};
+</script>
+</body>
+</html>
